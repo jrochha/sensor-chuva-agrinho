@@ -1,4 +1,4 @@
-// Sensor de chuva com servo motor
+// Sensor de chuva que movimenta o telhado móvel da garagem
 // Projeto Agrinho - Thiago Rocha (github.com/jrochha)
 #include <Servo.h>
 
@@ -17,9 +17,9 @@ void loop() {
   val = digitalRead(sensor_pin);
 
   if (val == 0) {          // 0 = sensor molhado (chuva)
-    tap_servo.write(200);  // a biblioteca Servo limita a 180 graus
+    tap_servo.write(200);  // movimenta o telhado (a biblioteca Servo limita a 180 graus)
   }
   if (val == 1) {          // 1 = sensor seco
-    tap_servo.write(0);
+    tap_servo.write(0);    // telhado volta à posição inicial
   }
 }
